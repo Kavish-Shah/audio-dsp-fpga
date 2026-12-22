@@ -1,0 +1,8 @@
+sim/sim_build/
+sim/results.xml
+__pycache__/
+.venv/
+impl/
+*.gprj.user
+blinky/
+.DS_Store
