@@ -5,4 +5,5 @@ __pycache__/
 impl/
 *.gprj.user
 blinky/
+.DS_Storeblinky/
 .DS_Store

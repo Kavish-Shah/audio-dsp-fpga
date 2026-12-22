@@ -1,5 +1,6 @@
 // Physical pin constraints for the Tang Nano 20K (GW2AR-LV18QN88C8/I7).
-// Banks 6 and 7 run at 3.3 V on this board, so every pin here is LVCMOS33.
+// If the board doesn't respond, cross-check these against the blink
+// example in Sipeed's TangNano-20K-example repo.
 
 // 27 MHz crystal
 IO_LOC  "clk" 4;

@@ -42,3 +42,36 @@ Done when one LED walks across the board about 4 times a second.
 
 **If flashing fails:** plug straight into the Mac (no hub), then update the BL616 debugger firmware
 (Sipeed wiki, "Update the debugger").
+
+## Phase 1: video out (640x480 @ 60 Hz over HDMI)
+
+New files: `rtl/top_video.sv`, `rtl/test_pattern.sv`, `rtl/hdmi/{video_timing,tmds_encoder,hdmi_tx}.sv`,
+`constraints/video.cst`, `constraints/video.sdc`, and two new tests.
+
+### 1. Simulate
+
+```bash
+cd sim
+make            # runs all tests: blinky, tmds, timing
+make TEST=tmds  # or just one
+```
+
+### 2. New Gowin project
+
+1. File -> New -> FPGA Design Project, name `video`, location: this repo folder. Device **GW2AR-LV18QN88C8/I7**, version **C**.
+2. Add Files: `rtl/top_video.sv`, `rtl/test_pattern.sv`, the three files in `rtl/hdmi/`, `constraints/video.cst`, `constraints/video.sdc`.
+3. Project -> Configuration -> Synthesize: **System Verilog 2017**, top module **top_video**.
+
+### 3. Generate the clocks (Tools -> IP Core Generator -> Hard Module -> CLOCK)
+
+- **rPLL**: Module Name `Gowin_rPLL`, CLKIN **27** MHz, CLKOUT expected **126** MHz, tolerance 0,
+  **Enable LOCK** checked. Click Calculate, then OK and add it to the project.
+- **CLKDIV**: Module Name `Gowin_CLKDIV`, Division Factor **5**. OK and add it to the project.
+
+If either generated module has different port names than `top_video.sv` expects, match them in `top_video.sv`.
+
+### 4. Build, flash, look
+
+Synthesize -> Place & Route -> `openFPGALoader -b tangnano20k video/impl/pnr/video.fs`, with HDMI plugged into the monitor.
+LED0 lights when the PLL locks. Expect 8 color bars.
+Then set `PATTERN = 1` at the top of `top_video.sv`, rebuild, and expect 64 green test bars.
