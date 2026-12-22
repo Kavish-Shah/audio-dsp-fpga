@@ -11,7 +11,7 @@
 // LED0 lights when the PLL is locked.
 
 module top_video #(
-    parameter int PATTERN = 0   // 0 = color bars, 1 = 64 test bars
+    parameter int PATTERN = 1   // 0 = color bars, 1 = 64 test bars
 ) (
     input  logic       clk,
     output logic       tmds_clk_p,
