@@ -1,11 +1,11 @@
 # cocotb + Icarus Verilog. Written for cocotb 2.x.
 #
 #   make                 run every test
-#   make TEST=blinky     run one test (blinky, tmds, timing, butterfly)
+#   make TEST=blinky     run one test (blinky, tmds, timing, butterfly, agu)
 #
 # Each test gets its own build folder: sim_build/<test>/ (waveforms land there too).
 
-TESTS := blinky tmds timing butterfly
+TESTS := blinky tmds timing butterfly agu
 
 ifndef TEST
 
@@ -52,6 +52,18 @@ ifeq ($(TEST),butterfly)
   VERILOG_SOURCES     = $(RTL)/fft/butterfly.sv
   COCOTB_TOPLEVEL     = butterfly
   COCOTB_TEST_MODULES = test_butterfly
+endif
+
+ifeq ($(TEST),agu)
+  VERILOG_SOURCES     = $(RTL)/fft/fft_agu.sv
+  COCOTB_TOPLEVEL     = fft_agu
+  COCOTB_TEST_MODULES = test_agu
+endif
+
+ifeq ($(TEST),agu)
+  VERILOG_SOURCES     = $(RTL)/fft/fft_agu.sv
+  COCOTB_TOPLEVEL     = fft_agu
+  COCOTB_TEST_MODULES = test_agu
 endif
 
 include $(shell cocotb-config --makefiles)/Makefile.sim

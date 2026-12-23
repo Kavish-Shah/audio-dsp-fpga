@@ -56,6 +56,27 @@ def butterfly(ar, ai, br, bi, wr, wi):
             (ar - tr) >> 1, (ai - ti) >> 1)   # B'
 
 
+def agu_sequence(log2n: int):
+    """Every butterfly the FFT performs, in hardware order: a list of (a, b, k)
+    where a and b are the two memory addresses and k is the twiddle index.
+
+    For stage s with butterfly counter bf = 0 .. N/2-1:
+        a = bf with a 0 bit inserted at bit position s
+        b = a with bit s set           (b = a + 2**s)
+        k = (bf mod 2**s) << (log2n - 1 - s)
+    This visits butterflies in exactly the same order as fft_fixed's loops.
+    """
+    seq = []
+    for s in range(log2n):
+        low = (1 << s) - 1
+        for bf in range(1 << (log2n - 1)):
+            a = ((bf >> s) << (s + 1)) | (bf & low)
+            b = a | (1 << s)
+            k = (bf & low) << (log2n - 1 - s)
+            seq.append((a, b, k))
+    return seq
+
+
 def fft_fixed(x_real, log2n: int):
     """Fixed-point FFT of real integer samples. Returns (re, im) lists of ints,
     bins 0..N-1, scaled by 1/N.
