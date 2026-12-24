@@ -1,11 +1,11 @@
 # cocotb + Icarus Verilog. Written for cocotb 2.x.
 #
 #   make                 run every test
-#   make TEST=blinky     run one test (blinky, tmds, timing, butterfly, agu, fft)
+#   make TEST=blinky     run one test (blinky, tmds, timing, butterfly, agu, fft, fifo, dsp)
 #
 # Each test gets its own build folder: sim_build/<test>/ (waveforms land there too).
 
-TESTS := blinky tmds timing butterfly agu fft
+TESTS := blinky tmds timing butterfly agu fft fifo dsp
 
 ifndef TEST
 
@@ -65,6 +65,24 @@ ifeq ($(TEST),fft)
                         $(RTL)/fft/dp_ram.sv $(RTL)/fft/fft_core.sv
   COCOTB_TOPLEVEL     = fft_core
   COCOTB_TEST_MODULES = test_fft_core
+endif
+
+ifeq ($(TEST),fifo)
+  VERILOG_SOURCES     = $(RTL)/spectrum/async_fifo.sv
+  COCOTB_TOPLEVEL     = async_fifo
+  COCOTB_TEST_MODULES = test_async_fifo
+endif
+
+ifeq ($(TEST),dsp)
+  VERILOG_SOURCES     = $(RTL)/fft/butterfly.sv $(RTL)/fft/fft_agu.sv $(RTL)/fft/twiddle_rom.sv \
+                        $(RTL)/fft/dp_ram.sv $(RTL)/fft/fft_core.sv \
+                        $(RTL)/spectrum/sine_rom.sv $(RTL)/spectrum/hann_rom.sv $(RTL)/spectrum/dds.sv \
+                        $(RTL)/spectrum/capture.sv $(RTL)/spectrum/window_loader.sv \
+                        $(RTL)/spectrum/readout.sv $(RTL)/spectrum/dsp_core.sv
+  COCOTB_TOPLEVEL     = dsp_core
+  COCOTB_TEST_MODULES = test_dsp_core
+  # A frame every 10,240 clocks instead of 327,680 so the test runs fast
+  COMPILE_ARGS       += -Pdsp_core.SAMPLE_DIV=20
 endif
 
 include $(shell cocotb-config --makefiles)/Makefile.sim
