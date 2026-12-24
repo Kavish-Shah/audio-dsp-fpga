@@ -1,0 +1,31 @@
+<?xml version="1" encoding="UTF-8"?>
+<!DOCTYPE gowin-fpga-project>
+<Project>
+    <Template>FPGA</Template>
+    <Version>5</Version>
+    <Device name="GW2AR-18C" pn="GW2AR-LV18QN88C8/I7">gw2ar18c-000</Device>
+    <FileList>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/hdmi/hdmi_tx.sv" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/hdmi/tmds_encoder.sv" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/hdmi/video_timing.sv" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/top_spectrum.sv" type="file.verilog" enable="1"/>
+        <File path="src/async_fifo.sv" type="file.verilog" enable="1"/>
+        <File path="src/butterfly.sv" type="file.verilog" enable="1"/>
+        <File path="src/capture.sv" type="file.verilog" enable="1"/>
+        <File path="src/dds.sv" type="file.verilog" enable="1"/>
+        <File path="src/dp_ram.sv" type="file.verilog" enable="1"/>
+        <File path="src/dsp_core.sv" type="file.verilog" enable="1"/>
+        <File path="src/fft_agu.sv" type="file.verilog" enable="1"/>
+        <File path="src/fft_core.sv" type="file.verilog" enable="1"/>
+        <File path="src/hann_rom.sv" type="file.verilog" enable="1"/>
+        <File path="src/readout.sv" type="file.verilog" enable="1"/>
+        <File path="src/sine_rom.sv" type="file.verilog" enable="1"/>
+        <File path="src/spectrum_display.sv" type="file.verilog" enable="1"/>
+        <File path="src/twiddle_rom.sv" type="file.verilog" enable="1"/>
+        <File path="src/window_loader.sv" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/video/src/gowin_clkdiv/gowin_clkdiv.v" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/video/src/gowin_rpll/gowin_rpll.v" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/constraints/spectrum.cst" type="file.cst" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/constraints/spectrum.sdc" type="file.sdc" enable="1"/>
+    </FileList>
+</Project>
