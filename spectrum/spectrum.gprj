@@ -9,20 +9,23 @@
         <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/hdmi/tmds_encoder.sv" type="file.verilog" enable="1"/>
         <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/hdmi/video_timing.sv" type="file.verilog" enable="1"/>
         <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/top_spectrum.sv" type="file.verilog" enable="1"/>
-        <File path="src/async_fifo.sv" type="file.verilog" enable="1"/>
-        <File path="src/butterfly.sv" type="file.verilog" enable="1"/>
-        <File path="src/capture.sv" type="file.verilog" enable="1"/>
-        <File path="src/dds.sv" type="file.verilog" enable="1"/>
-        <File path="src/dp_ram.sv" type="file.verilog" enable="1"/>
-        <File path="src/dsp_core.sv" type="file.verilog" enable="1"/>
-        <File path="src/fft_agu.sv" type="file.verilog" enable="1"/>
-        <File path="src/fft_core.sv" type="file.verilog" enable="1"/>
-        <File path="src/hann_rom.sv" type="file.verilog" enable="1"/>
-        <File path="src/readout.sv" type="file.verilog" enable="1"/>
-        <File path="src/sine_rom.sv" type="file.verilog" enable="1"/>
-        <File path="src/spectrum_display.sv" type="file.verilog" enable="1"/>
-        <File path="src/twiddle_rom.sv" type="file.verilog" enable="1"/>
-        <File path="src/window_loader.sv" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/stream/uart_rx.sv" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/stream/sample_assembler.sv" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/stream/uart_audio.sv" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/spectrum/async_fifo.sv" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/fft/butterfly.sv" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/spectrum/capture.sv" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/spectrum/dds.sv" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/fft/dp_ram.sv" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/spectrum/dsp_core.sv" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/fft/fft_agu.sv" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/fft/fft_core.sv" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/spectrum/hann_rom.sv" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/spectrum/readout.sv" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/spectrum/sine_rom.sv" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/spectrum/spectrum_display.sv" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/fft/twiddle_rom.sv" type="file.verilog" enable="1"/>
+        <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/rtl/spectrum/window_loader.sv" type="file.verilog" enable="1"/>
         <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/video/src/gowin_clkdiv/gowin_clkdiv.v" type="file.verilog" enable="1"/>
         <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/video/src/gowin_rpll/gowin_rpll.v" type="file.verilog" enable="1"/>
         <File path="/Users/kavishshah/Documents/kavis/Documents/VSCode/FPGA_Project/audio-dsp-fpga/constraints/spectrum.cst" type="file.cst" enable="1"/>

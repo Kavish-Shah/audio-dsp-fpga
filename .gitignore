@@ -4,6 +4,7 @@ __pycache__/
 .venv/
 impl/
 *.gprj.user
+*.wav
 blinky/
 .DS_Storeblinky/
 .DS_Store
