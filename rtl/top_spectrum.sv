@@ -1,18 +1,23 @@
-// Phase 3 top level: on-chip test tone -> FFT -> live spectrum on HDMI.
+// Top level: audio (streamed from the Mac over USB, or the on-chip test tone)
+// -> FFT -> live spectrum on HDMI.
 //
 // Two clock domains, one crossing:
 //   clk (27 MHz crystal)      : DSP core (tone, capture, window, FFT, bar heights)
 //   pix_clk (25.2 MHz, PLL)   : video timing, display, HDMI encoders
 //   async_fifo                : the only path between them
 //
-// Buttons: S2 raises the tone by one bin (82.4 Hz), S1 lowers it. Starts at bin 12 (~1 kHz).
+// Audio source: samples streamed over the USB serial link (python/stream_audio.py)
+// are used whenever they're arriving; otherwise the test tone plays.
+// Buttons: S2 raises the test tone by one bin (82.4 Hz), S1 lowers it. Starts at bin 12 (~1 kHz).
 // LEDs (on = lit): LED0 PLL locked, LED1 frame heartbeat (toggles each frame),
-//                  LED2 DSP overrun (should stay off), LED3 FIFO overflow (should stay off).
+//                  LED2 DSP overrun (should stay off), LED3 FIFO overflow (should stay off),
+//                  LED4 streamed audio active.
 
 module top_spectrum (
     input  logic       clk,
     input  logic       btn_s1,
     input  logic       btn_s2,
+    input  logic       uart_rx,     // serial data from the USB chip (pin 70)
     output logic       tmds_clk_p,
     output logic       tmds_clk_n,
     output logic [2:0] tmds_d_p,
@@ -66,11 +71,19 @@ module top_spectrum (
         end
     end
 
+    // ---- streamed audio in (USB serial, 1 Mbaud) ----
+    logic signed [15:0] ext_sample;
+    logic               ext_valid, using_ext;
+    uart_audio #(.CLKS_PER_BIT(27)) u_uart_audio (
+        .clk(clk), .rst(rst_sys), .rx(uart_rx), .sample(ext_sample), .sample_valid(ext_valid)
+    );
+
     // ---- DSP core ----
     logic       bar_valid, bar_first, frame_done, overrun;
     logic [8:0] bar_height;
     dsp_core u_dsp (
         .clk(clk), .rst(rst_sys), .bin_no(bin_no),
+        .ext_sample(ext_sample), .ext_valid(ext_valid), .using_ext(using_ext),
         .bar_valid(bar_valid), .bar_first(bar_first), .bar_height(bar_height),
         .frame_done(frame_done), .overrun(overrun)
     );
@@ -133,6 +146,6 @@ module top_spectrum (
     );
 
     // ================= LEDs (active-low) =================
-    assign led = ~{2'b00, fifo_overflow, overrun, heartbeat, pll_lock};
+    assign led = ~{1'b0, using_ext, fifo_overflow, overrun, heartbeat, pll_lock};
 
 endmodule

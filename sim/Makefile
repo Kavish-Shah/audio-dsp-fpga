@@ -1,11 +1,11 @@
 # cocotb + Icarus Verilog. Written for cocotb 2.x.
 #
 #   make                 run every test
-#   make TEST=blinky     run one test (blinky, tmds, timing, butterfly, agu, fft, fifo, dsp)
+#   make TEST=blinky     run one test (blinky, tmds, timing, butterfly, agu, fft, fifo, dsp, uart)
 #
 # Each test gets its own build folder: sim_build/<test>/ (waveforms land there too).
 
-TESTS := blinky tmds timing butterfly agu fft fifo dsp
+TESTS := blinky tmds timing butterfly agu fft fifo dsp uart
 
 ifndef TEST
 
@@ -83,6 +83,13 @@ ifeq ($(TEST),dsp)
   COCOTB_TEST_MODULES = test_dsp_core
   # A frame every 10,240 clocks instead of 327,680 so the test runs fast
   COMPILE_ARGS       += -Pdsp_core.SAMPLE_DIV=20
+endif
+
+ifeq ($(TEST),uart)
+  VERILOG_SOURCES     = $(RTL)/stream/uart_rx.sv $(RTL)/stream/sample_assembler.sv $(RTL)/stream/uart_audio.sv
+  COCOTB_TOPLEVEL     = uart_audio
+  COCOTB_TEST_MODULES = test_uart_audio
+  COMPILE_ARGS       += -Puart_audio.CLKS_PER_BIT=8
 endif
 
 include $(shell cocotb-config --makefiles)/Makefile.sim

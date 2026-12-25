@@ -24,6 +24,8 @@ def u(sig) -> int:
 async def reset_with_bin(dut, bin_no):
     dut.rst.value = 1
     dut.bin_no.value = bin_no
+    dut.ext_valid.value = 0
+    dut.ext_sample.value = 0
     for _ in range(4):
         await RisingEdge(dut.clk)
     await FallingEdge(dut.clk)
@@ -74,3 +76,37 @@ async def tone_bin_40(dut):
     frames = await collect_frames(dut, 1)
     check(40, 0, frames[0])
     dut._log.info("bin 40: 64 bars match the model")
+
+
+@cocotb.test()
+async def streamed_audio_is_used(dut):
+    """Feed 'streamed' samples (two off-bin tones + noise) through ext_*; check the
+    core switches to them and every bar matches the model."""
+    import numpy as np
+
+    cocotb.start_soon(Clock(dut.clk, 37, "ns").start(start_high=False))
+    await reset_with_bin(dut, 12)
+
+    rng = np.random.default_rng(9)
+    t = np.arange(2 * N)
+    x = 5000 * np.sin(2 * np.pi * 7.3 * t / N) + 2500 * np.sin(2 * np.pi * 30.6 * t / N) + rng.normal(0, 300, 2 * N)
+    samples = [int(v) * 4 for v in np.clip(np.round(x), -8192, 8191)]   # 14-bit values, as received
+
+    async def feeder():
+        for v in samples:
+            await FallingEdge(dut.clk)
+            dut.ext_sample.value = v
+            dut.ext_valid.value = 1
+            await FallingEdge(dut.clk)
+            dut.ext_valid.value = 0
+            for _ in range(18):              # one sample every 20 clocks, like SAMPLE_DIV
+                await FallingEdge(dut.clk)
+
+    cocotb.start_soon(feeder())
+    frames = await collect_frames(dut, 2)
+    assert u(dut.using_ext) == 1, "core did not switch to streamed audio"
+    for f, got in enumerate(frames):
+        want = frame_heights(samples[f * N:(f + 1) * N])
+        for i, (g, w) in enumerate(zip(got, want)):
+            assert g == w, f"streamed frame {f}, bar {i}: got {g}, expected {w}"
+    dut._log.info("streamed audio: 2 frames x 64 bars match the model")

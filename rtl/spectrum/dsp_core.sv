@@ -14,14 +14,22 @@
 //
 // overrun goes high (and stays high) if a new frame arrives before the last one
 // finished. It should never happen; it's an LED on the board to prove that.
+//
+// Input source: external samples (audio streamed from the Mac over USB) are used
+// whenever they're arriving; if none arrive for EXT_TIMEOUT clocks (~78 ms), the
+// on-chip test tone takes over again. using_ext shows which one is live.
 
 module dsp_core #(
-    parameter int SAMPLE_DIV = 640,
-    parameter int LOG2N      = 9
+    parameter int SAMPLE_DIV  = 640,
+    parameter int LOG2N       = 9,
+    parameter int EXT_TIMEOUT = 1 << 21
 ) (
     input  logic       clk,
     input  logic       rst,
     input  logic [6:0] bin_no,       // test-tone frequency in FFT bins
+    input  logic signed [15:0] ext_sample,   // streamed audio sample
+    input  logic               ext_valid,    // 1-clock pulse per streamed sample
+    output logic               using_ext,    // 1 while streamed audio is the source
     output logic       bar_valid,
     output logic       bar_first,
     output logic [8:0] bar_height,
@@ -30,11 +38,25 @@ module dsp_core #(
 );
 
     // ---------------- test tone ----------------
+    logic signed [15:0] tone_sample;
+    logic               tone_valid;
+    dds #(.SAMPLE_DIV(SAMPLE_DIV), .LOG2N(LOG2N)) u_dds (
+        .clk(clk), .rst(rst), .bin_no(bin_no), .sample(tone_sample), .sample_valid(tone_valid)
+    );
+
+    // ---------------- source select: streamed audio if it's arriving ----------------
+    logic [$clog2(EXT_TIMEOUT+1)-1:0] ext_timer;
+    always_ff @(posedge clk) begin
+        if (rst)            ext_timer <= '0;
+        else if (ext_valid) ext_timer <= EXT_TIMEOUT;
+        else if (ext_timer != 0) ext_timer <= ext_timer - 1'b1;
+    end
+    assign using_ext = ext_valid || (ext_timer != 0);
+
     logic signed [15:0] sample;
     logic               sample_valid;
-    dds #(.SAMPLE_DIV(SAMPLE_DIV), .LOG2N(LOG2N)) u_dds (
-        .clk(clk), .rst(rst), .bin_no(bin_no), .sample(sample), .sample_valid(sample_valid)
-    );
+    assign sample       = using_ext ? ext_sample : tone_sample;
+    assign sample_valid = using_ext ? ext_valid  : tone_valid;
 
     // ---------------- capture (ping-pong) ----------------
     logic               frame_ready, ready_half, cap_half;
