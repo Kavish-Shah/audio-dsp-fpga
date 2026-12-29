@@ -4,7 +4,7 @@ A real-time audio spectrum analyzer built entirely in FPGA logic, with no proces
 
 Built on a Sipeed Tang Nano 20K (Gowin GW2AR-18) in SystemVerilog, verified bit-exact against a Python golden model with cocotb.
 
-Demo:https://github.com/user-attachments/assets/f6aeb5e7-c120-459f-a880-fcbedde7c438
+Demo: https://github.com/user-attachments/assets/f6aeb5e7-c120-459f-a880-fcbedde7c438
 
 
 
